@@ -81,9 +81,30 @@ def test():
     service = shell('dumpsys', 'activity', 'services', PKG)
     if 'SpeedService' not in service or 'isForeground=true' not in service:
         raise RuntimeError('Serviço fora do primeiro plano após Home')
-    shell('cmd', 'statusbar', 'expand-notifications')
-    screen('05-notificacao')
+    screen('05a-inicio')
+    # Não aceitar uma captura do launcher como prova da notificação.
+    for attempt in range(3):
+        if attempt == 0:
+            shell('cmd', 'statusbar', 'expand-notifications')
+        else:
+            shell('input', 'keyevent', 'KEYCODE_HOME')
+            time.sleep(0.7)
+            shell('input', 'swipe', '230', '1', '230', '1850', '500')
+        time.sleep(1.5)
+        shell('rm', '-f', '/sdcard/shade.xml')
+        shell('uiautomator', 'dump', '/sdcard/shade.xml')
+        if shell('test', '-s', '/sdcard/shade.xml', '&&', 'echo', 'ready') != 'ready':
+            continue
+        tree = ET.fromstring(adb('exec-out', 'cat', '/sdcard/shade.xml'))
+        labels = [n.get('text', '') for n in tree.iter('node')
+                  if n.get('package') == 'com.android.systemui']
+        if any('Dados móveis' in label for label in labels):
+            screen('05b-notificacao')
+            break
+    else:
+        raise RuntimeError('Cortina não confirmou a notificação de dados móveis')
     shell('cmd', 'statusbar', 'collapse')
+    shell('input', 'keyevent', 'KEYCODE_HOME')
     launch()
     tap('toggle', 'Parar notificação')
     control('toggle', 'Iniciar notificação')
@@ -94,6 +115,17 @@ def test():
     time.sleep(1)
     control('settings')
     screen('06-paisagem')
+    shell('input', 'swipe', '1120', '820', '1120', '440', '800')
+    time.sleep(0.7)
+    button = control('toggle', 'Iniciar notificação')
+    _, top, _, bottom = map(int, re.findall(r'\d+', button.attrib['bounds']))
+    if top < 60 or bottom > 1020 or bottom - top < 90:
+        raise RuntimeError('Botão não ficou visível após rolar em paisagem no Pixel 6')
+    screen('07-paisagem-rolagem')
+    tap('toggle', 'Iniciar notificação')
+    control('toggle', 'Parar notificação')
+    tap('toggle', 'Parar notificação')
+    control('toggle', 'Iniciar notificação')
     if not passed:
         raise RuntimeError('Verifique o relatório dos testes instrumentados')
 
