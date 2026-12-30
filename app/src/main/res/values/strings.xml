@@ -1,0 +1,77 @@
+<resources>
+    <string name="app_name">NetSpeed</string>
+    <string name="settings">Ajustes</string>
+    <string name="collapse_settings">Recolher</string>
+    <string name="waiting">Aguardando leitura…</string>
+    <string name="speed_both">Velocidade total · %1$s</string>
+    <string name="speed_download">Só download · %1$s</string>
+    <string name="mobile">Dados móveis</string>
+    <string name="all_networks">Todas as redes</string>
+    <string name="download">↓ Download</string>
+    <string name="upload">↑ Upload</string>
+    <string name="session">Nesta sessão: %1$s</string>
+    <string name="empty_value">—</string>
+    <string name="start">Iniciar notificação</string>
+    <string name="stop">Parar notificação</string>
+    <string name="notification_blocked">O painel funciona sem notificações. Para ver a velocidade fora do app, permita as notificações do NetSpeed.</string>
+    <string name="start_error">Não foi possível iniciar a notificação. Tente novamente.</string>
+    <string name="notification_link">Ajustar notificações</string>
+    <string name="settings_error">Abra as configurações do Android e procure o NetSpeed.</string>
+
+    <string name="usage_title">Consumo móvel</string>
+    <string name="usage_scope">Todos os chips · Download e upload</string>
+    <string name="today">Hoje</string>
+    <string name="cycle">Neste ciclo</string>
+    <string name="period">Desde %1$s · Renova em %2$s</string>
+    <string name="renewal_day">Renovação no dia %1$d</string>
+    <string name="no_limit">Sem franquia definida</string>
+    <string name="limit_amount">Franquia: %1$s</string>
+    <string name="remaining">Restam %1$s de %2$s</string>
+    <string name="excess">Franquia de %1$s excedida em %2$s</string>
+    <string name="limit_reached">Franquia de %1$s atingida</string>
+    <string name="access_info">Para consultar o consumo do aparelho, permita o Acesso ao uso. É opcional e não afeta a medição da sessão.</string>
+    <string name="access_action">Abrir Acesso ao uso</string>
+    <string name="manage_access">Gerenciar Acesso ao uso</string>
+    <string name="usage_ready">Consulte os dados registrados pelo Android. Eles podem diferir da conta da operadora.</string>
+    <string name="loading">Consultando o Android…</string>
+    <string name="usage_error">O Android não retornou o consumo. Tente novamente.</string>
+    <string name="queried_at">Consulta às %1$s · Os dados do Android podem ter atraso.</string>
+    <string name="query">Consultar consumo</string>
+    <string name="refresh">Atualizar consumo</string>
+    <string name="retry">Tentar novamente</string>
+
+    <string name="appearance">Tema</string>
+    <string name="network">Rede monitorada</string>
+    <string name="unit">Unidade de velocidade</string>
+    <string name="mode">Atualização</string>
+    <string name="download_only">Mostrar só download na velocidade principal</string>
+    <string name="hide_zero">Ocultar o número no ícone quando a velocidade for zero</string>
+    <string name="cycle_title">Plano móvel</string>
+    <string name="day">Dia de renovação</string>
+    <string name="day_note">De 1 a 31. Se o dia não existir, vale o último dia do mês.</string>
+    <string name="bad_day">Informe um dia de 1 a 31.</string>
+    <string name="limit">Franquia em GB</string>
+    <string name="limit_hint">Ex.: 12,5</string>
+    <string name="limit_note">Deixe em branco ou use zero para não definir uma franquia. O app não bloqueia o uso de dados.</string>
+    <string name="bad_limit">Informe um valor válido em GB, sem separador de milhar.</string>
+    <string name="save">Salvar ajustes</string>
+    <string name="cancel">Cancelar</string>
+    <string-array name="themes">
+        <item>Automático</item>
+        <item>Claro</item>
+        <item>Escuro</item>
+    </string-array>
+    <string-array name="networks">
+        <item>@string/mobile</item>
+        <item>@string/all_networks</item>
+    </string-array>
+    <string-array name="units">
+        <item>Automática (kB/s ou MB/s)</item>
+        <item>Mbps</item>
+    </string-array>
+    <string-array name="modes">
+        <item>Adaptativa</item>
+        <item>Rápida</item>
+        <item>Econômica</item>
+    </string-array>
+</resources>

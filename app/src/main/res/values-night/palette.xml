@@ -1,0 +1,15 @@
+<resources>
+    <color name="canvas">#10191D</color>
+    <color name="surface">#1B2A2F</color>
+    <color name="ink">#ECF6F3</color>
+    <color name="muted">#B5CBCB</color>
+    <color name="accent">#84E8CA</color>
+    <color name="rule">#344D52</color>
+    <color name="soft">#20443E</color>
+    <color name="warning">#FFB4A7</color>
+
+    <style name="PlatformTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

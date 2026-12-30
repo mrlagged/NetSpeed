@@ -1,0 +1,100 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Panel"
+    android:accessibilityPaneTitle="@string/settings"
+    android:visibility="gone">
+
+    <TextView
+        style="@style/Line.FieldLabel"
+        android:layout_marginTop="0dp"
+        android:labelFor="@+id/themeChoice"
+        android:text="@string/appearance" />
+    <Spinner
+        android:id="@id/themeChoice"
+        style="@style/Control"
+        android:prompt="@string/appearance"
+        android:spinnerMode="dialog" />
+
+    <TextView
+        style="@style/Line.FieldLabel"
+        android:labelFor="@+id/networkChoice"
+        android:text="@string/network" />
+    <Spinner
+        android:id="@id/networkChoice"
+        style="@style/Control"
+        android:prompt="@string/network"
+        android:spinnerMode="dialog" />
+
+    <TextView
+        style="@style/Line.FieldLabel"
+        android:labelFor="@+id/unitChoice"
+        android:text="@string/unit" />
+    <Spinner
+        android:id="@id/unitChoice"
+        style="@style/Control"
+        android:prompt="@string/unit"
+        android:spinnerMode="dialog" />
+
+    <TextView
+        style="@style/Line.FieldLabel"
+        android:labelFor="@+id/modeChoice"
+        android:text="@string/mode" />
+    <Spinner
+        android:id="@id/modeChoice"
+        style="@style/Control"
+        android:prompt="@string/mode"
+        android:spinnerMode="dialog" />
+
+    <Switch
+        android:id="@+id/downloadOnly"
+        style="@style/Control.Flag"
+        android:layout_marginTop="8dp"
+        android:text="@string/download_only" />
+    <Switch
+        android:id="@+id/hideZero"
+        style="@style/Control.Flag"
+        android:text="@string/hide_zero" />
+
+    <TextView
+        style="@style/Line.Title"
+        android:layout_marginTop="20dp"
+        android:text="@string/cycle_title" />
+    <TextView
+        style="@style/Line.FieldLabel"
+        android:labelFor="@+id/day"
+        android:text="@string/day" />
+    <EditText
+        android:id="@id/day"
+        style="@style/Control"
+        android:imeOptions="actionNext"
+        android:inputType="number"
+        android:maxLength="2" />
+    <TextView
+        style="@style/Line.Note"
+        android:text="@string/day_note" />
+    <TextView
+        style="@style/Line.FieldLabel"
+        android:labelFor="@+id/limitGb"
+        android:text="@string/limit" />
+    <EditText
+        android:id="@id/limitGb"
+        style="@style/Control"
+        android:digits="0123456789,."
+        android:hint="@string/limit_hint"
+        android:imeOptions="actionDone"
+        android:inputType="numberDecimal"
+        android:maxLength="20" />
+    <TextView
+        style="@style/Line.Note"
+        android:text="@string/limit_note" />
+
+    <Button
+        android:id="@+id/save"
+        style="@style/Control.Action"
+        android:layout_marginTop="20dp"
+        android:text="@string/save" />
+    <Button
+        android:id="@+id/cancel"
+        style="@style/Control.Action.Link"
+        android:layout_marginTop="4dp"
+        android:text="@string/cancel" />
+</LinearLayout>

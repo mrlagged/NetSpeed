@@ -1,0 +1,210 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/dashboard"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/canvas"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:focusableInTouchMode="true"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="24dp">
+
+        <LinearLayout
+            android:id="@+id/header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/Line.Title"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:paddingStart="4dp"
+                android:paddingEnd="8dp"
+                android:text="@string/app_name"
+                android:textSize="26sp" />
+
+            <Button
+                android:id="@+id/settings"
+                style="@style/Control.Action"
+                android:layout_width="wrap_content"
+                android:text="@string/settings" />
+        </LinearLayout>
+
+        <include
+            android:id="@+id/editor"
+            layout="@layout/settings_panel" />
+
+        <LinearLayout
+            style="@style/Panel"
+            android:background="@drawable/hero">
+
+            <TextView
+                android:id="@+id/status"
+                style="@style/Line.Note"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/waiting"
+                android:textColor="@color/mint" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:orientation="vertical"
+                android:screenReaderFocusable="true">
+
+                <TextView
+                    android:id="@+id/speedLabel"
+                    style="@style/Line.Note"
+                    android:accessibilityHeading="true"
+                    android:textColor="@color/mist" />
+
+                <TextView
+                    android:id="@+id/speed"
+                    style="@style/Line.Metric"
+                    android:text="@string/empty_value"
+                    android:textColor="@color/foam"
+                    android:textSize="38sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/rates"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:orientation="horizontal">
+
+                <LinearLayout style="@style/Column">
+                    <TextView
+                        style="@style/Line.Note"
+                        android:text="@string/download"
+                        android:textColor="@color/mint" />
+                    <TextView
+                        android:id="@+id/down"
+                        style="@style/Line.Metric.Rate"
+                        android:text="@string/empty_value" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/Column">
+                    <TextView
+                        style="@style/Line.Note"
+                        android:text="@string/upload"
+                        android:textColor="@color/sky" />
+                    <TextView
+                        android:id="@+id/up"
+                        style="@style/Line.Metric.Rate"
+                        android:text="@string/empty_value" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/session"
+                style="@style/Line"
+                android:layout_marginTop="18dp"
+                android:textColor="@color/mist" />
+
+            <Button
+                android:id="@+id/toggle"
+                style="@style/Control.Action.Primary"
+                android:layout_marginTop="16dp"
+                android:text="@string/start" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/notificationNote"
+            style="@style/Line.Note"
+            android:layout_marginHorizontal="8dp"
+            android:layout_marginTop="12dp"
+            android:accessibilityLiveRegion="polite"
+            android:visibility="gone" />
+
+        <Button
+            android:id="@+id/notificationLink"
+            style="@style/Control.Action.Link"
+            android:text="@string/notification_link"
+            android:visibility="gone" />
+
+        <LinearLayout style="@style/Panel">
+            <TextView
+                style="@style/Line.Title"
+                android:text="@string/usage_title" />
+            <TextView
+                style="@style/Line.Note"
+                android:layout_marginTop="3dp"
+                android:text="@string/usage_scope" />
+
+            <LinearLayout
+                android:id="@+id/amounts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:orientation="horizontal">
+
+                <LinearLayout style="@style/Column">
+                    <TextView
+                        style="@style/Line.Note"
+                        android:text="@string/today" />
+                    <TextView
+                        android:id="@+id/today"
+                        style="@style/Line.Metric"
+                        android:text="@string/empty_value" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/Column">
+                    <TextView
+                        style="@style/Line.Note"
+                        android:text="@string/cycle" />
+                    <TextView
+                        android:id="@+id/cycle"
+                        style="@style/Line.Metric"
+                        android:text="@string/empty_value" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/period"
+                style="@style/Line.Note"
+                android:layout_marginTop="12dp" />
+
+            <ProgressBar
+                android:id="@+id/meter"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="12dp"
+                android:layout_marginTop="10dp"
+                android:importantForAccessibility="no"
+                android:max="1000"
+                android:progressBackgroundTint="@color/rule"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/quota"
+                style="@style/Line"
+                android:layout_marginTop="6dp" />
+
+            <TextView
+                android:id="@+id/historyNote"
+                style="@style/Line.Note"
+                android:layout_marginTop="16dp"
+                android:accessibilityLiveRegion="polite" />
+
+            <Button
+                android:id="@+id/query"
+                style="@style/Control.Action"
+                android:layout_marginTop="12dp" />
+
+            <Button
+                android:id="@+id/manageAccess"
+                style="@style/Control.Action.Link"
+                android:layout_marginTop="6dp"
+                android:text="@string/manage_access"
+                android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
