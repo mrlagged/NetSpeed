@@ -29,7 +29,16 @@ jobs:
           set -euo pipefail
           rustup target add aarch64-linux-android x86_64-linux-android
           cargo test --locked --manifest-path core/Cargo.toml
-          sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'ndk;28.1.13356709'
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:?SDK Android ausente}}"
+          export ANDROID_HOME="$sdk"
+          export PATH="$sdk/platform-tools:$PATH"
+          echo "$sdk/platform-tools" >> "$GITHUB_PATH"
+          manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+          if [[ ! -x "$manager" ]]; then
+            manager=$(find "$sdk/cmdline-tools" -type f -name sdkmanager -print -quit)
+          fi
+          test -x "$manager"
+          "$manager" --sdk_root="$sdk" 'platforms;android-35' 'build-tools;35.0.0' 'ndk;28.1.13356709'
           bin="$ANDROID_HOME/ndk/28.1.13356709/toolchains/llvm/prebuilt/linux-x86_64/bin"
           export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$bin/aarch64-linux-android29-clang"
           export CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER="$bin/x86_64-linux-android29-clang"
@@ -59,7 +68,9 @@ jobs:
         continue-on-error: true
         run: gradle --no-daemon :app:lintDebug
       - name: KVM para o emulador efêmero
-        run: sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+        run: |
+          sudo chgrp "$(id -gn)" /dev/kvm
+          sudo chmod g+rw /dev/kvm
       - name: API 35 · JNI, painel, notificação e capturas
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
         with:
